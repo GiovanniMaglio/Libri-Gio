@@ -1,15 +1,25 @@
 /* ==========================================================
    La mia libreria — token system
-   Palette:  paper #FAF8F3 · ink #20241F · muted #746E60
-             accent (link/UI) #2F4A3D · gold (rating) #A8823C
-   Cover hues: forest / oxblood / ink-navy / ochre / walnut / plum
-   Type: Fraunces (display) · Source Serif 4 (body/reviews) · Inter (UI)
+
+   COME SI CAMBIA ASPETTO (nessun copia-incolla di blocchi):
+   nel file index.html modifica il tag <html> cosi':
+
+     <html lang="it" data-colori="notte" data-font="lora">
+
+   data-colori  →  classico | notte | mare | bordeaux | inchiostro | lavanda
+   data-font    →  fraunces | cormorant | dmserif | lora | josefin | bodoni
+
+   "classico" e "fraunces" sono l'aspetto originale. Se togli gli
+   attributi, o scrivi un valore che non esiste, resta l'originale.
 
    Layout: copertine tipografiche in stile Penguin/Adelphi — un blocco
    di colore per genere, titolo orizzontale leggibile, niente testo ruotato.
    ========================================================== */
 
+/* ---------- valori di base (= tema "classico" + font "fraunces") ---------- */
+
 :root {
+  /* colori del sito */
   --paper: #faf8f3;
   --paper-raised: #ffffff;
   --ink: #20241f;
@@ -21,121 +31,195 @@
   --gold: #a8823c;
   --cover-text: #f5f1e4;
 
+  /* le copertine mantengono il colore del loro genere; qui si puo'
+     "mescolare" un colore sopra per intonarle al tema (0% = nessun cambio) */
+  --cover-mix: #000000;
+  --cover-mix-amount: 0%;
+
+  /* font del sito */
   --font-display: "Fraunces", "Iowan Old Style", serif;
   --font-body: "Source Serif 4", Georgia, serif;
   --font-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* font delle card */
+  --font-cover-title: "Fraunces", "Iowan Old Style", serif;
+  --font-cover-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --cover-title-weight: 560;
+  --cover-title-size: clamp(1rem, 1.6vw + 0.7rem, 1.2rem);
+  --cover-title-size-mobile: 1.02rem;
+  --cover-title-leading: 1.18;
+  --cover-title-tracking: 0;
+  --cover-title-transform: none;
+
+  --cover-author-size: 11.5px;
+  --cover-author-style: normal;
+
+  --cover-genre-size: 10px;
+  --cover-genre-tracking: 0.09em;
+  --cover-genre-weight: 600;
+
+  /* scheda di dettaglio: di base com'era.
+     Per allinearla alle card metti var(--font-cover-title) e var(--font-cover-ui) */
+  --font-detail-title: var(--font-display);
+  --font-detail-author: var(--font-body);
 
   color-scheme: light;
 }
 
 /* ==========================================================
-   FONT DELLE CARD — BLOCCO DA MODIFICARE
-   Per provare un'altra proposta sostituisci SOLO le righe di
-   questo blocco con quelle di uno dei preset qui sotto.
-   (Attuale: Fraunces + Inter, quello di partenza.)
+   TEMI COLORE  —  <html data-colori="...">
    ========================================================== */
 
-:root {
-  /* font */
-   --font-cover-title: "Cormorant Garamond", Georgia, serif;
-   --font-cover-ui: "Cormorant Garamond", Georgia, serif;
-   --cover-title-weight: 700;
-   --cover-title-size: clamp(1.15rem, 1.8vw + 0.8rem, 1.4rem);
-   --cover-title-size-mobile: 1.18rem;
-   --cover-title-leading: 1.1;
-   --cover-title-tracking: 0;
-   --cover-title-transform: none;
-   --cover-author-size: 13.5px;
-   --cover-author-style: italic;
-   --cover-genre-size: 11px;
-   --cover-genre-tracking: 0.14em;
-   --cover-genre-weight: 600;
+/* Notte in biblioteca: sfondo scuro caldo, testo avorio */
+:root[data-colori="notte"] {
+  --paper: #15181a;
+  --paper-raised: #1e2326;
+  --ink: #ece8dc;
+  --muted: #9b9686;
+  --line: rgba(236, 232, 220, 0.14);
 
-  /* scheda di dettaglio: di base resta com'era.
-     Per allinearla alle card metti var(--font-cover-title) e var(--font-cover-ui) */
-  --font-detail-title: var(--font-display);
-  --font-detail-author: var(--font-body);
+  --accent: #9dc2ae;
+  --accent-soft: rgba(157, 194, 174, 0.14);
+  --gold: #d4af63;
+  --cover-text: #f5f1e4;
+
+  --cover-mix: #000000;
+  --cover-mix-amount: 14%;
+
+  color-scheme: dark;
+}
+
+/* Mare e sale: grigio-azzurro freddo, blu petrolio, accenti rame */
+:root[data-colori="mare"] {
+  --paper: #f2f6f8;
+  --paper-raised: #ffffff;
+  --ink: #14212b;
+  --muted: #5d6e7a;
+  --line: rgba(20, 33, 43, 0.12);
+
+  --accent: #1f4e6b;
+  --accent-soft: rgba(31, 78, 107, 0.1);
+  --gold: #b5651d;
+  --cover-text: #f3f7f9;
+
+  --cover-mix: #1f4e6b;
+  --cover-mix-amount: 28%;
+}
+
+/* Bordeaux: carta calda, vino e oro antico */
+:root[data-colori="bordeaux"] {
+  --paper: #f8f3ee;
+  --paper-raised: #ffffff;
+  --ink: #2b1f1f;
+  --muted: #7a6a64;
+  --line: rgba(43, 31, 31, 0.12);
+
+  --accent: #7a2e3a;
+  --accent-soft: rgba(122, 46, 58, 0.1);
+  --gold: #a67c2e;
+  --cover-text: #f7efe6;
+
+  --cover-mix: #5a1f2b;
+  --cover-mix-amount: 22%;
+}
+
+/* Inchiostro: quasi monocromo, copertine in grigi profondi */
+:root[data-colori="inchiostro"] {
+  --paper: #f3f3f1;
+  --paper-raised: #ffffff;
+  --ink: #111111;
+  --muted: #6a6a66;
+  --line: rgba(17, 17, 17, 0.14);
+
+  --accent: #222222;
+  --accent-soft: rgba(17, 17, 17, 0.07);
+  --gold: #5f5f5b;
+  --cover-text: #f4f4f1;
+
+  --cover-mix: #2b2b2b;
+  --cover-mix-amount: 62%;
+}
+
+/* Lavanda: fondo lilla chiarissimo, viola profondo */
+:root[data-colori="lavanda"] {
+  --paper: #f6f4fa;
+  --paper-raised: #ffffff;
+  --ink: #221e33;
+  --muted: #6c6784;
+  --line: rgba(34, 30, 51, 0.12);
+
+  --accent: #4b3f8f;
+  --accent-soft: rgba(75, 63, 143, 0.1);
+  --gold: #9a6b1e;
+  --cover-text: #f7f5fc;
+
+  --cover-mix: #4b3f8f;
+  --cover-mix-amount: 26%;
 }
 
 /* ==========================================================
-   PRESET — copia le righe di uno e incollale nel blocco sopra.
-   Prima aggiungi il font all'<head> (link unico nel messaggio).
-
-   ----- 1. Cormorant Garamond (elegante, stile collana editoriale)
-   --font-cover-title: "Cormorant Garamond", Georgia, serif;
-   --font-cover-ui: "Cormorant Garamond", Georgia, serif;
-   --cover-title-weight: 700;
-   --cover-title-size: clamp(1.15rem, 1.8vw + 0.8rem, 1.4rem);
-   --cover-title-size-mobile: 1.18rem;
-   --cover-title-leading: 1.1;
-   --cover-title-tracking: 0;
-   --cover-title-transform: none;
-   --cover-author-size: 13.5px;
-   --cover-author-style: italic;
-   --cover-genre-size: 11px;
-   --cover-genre-tracking: 0.14em;
-   --cover-genre-weight: 600;
-
-   ----- 2. DM Serif Display + DM Sans (deciso, contrastato)
-   --font-cover-title: "DM Serif Display", Georgia, serif;
-   --font-cover-ui: "DM Sans", -apple-system, sans-serif;
-   --cover-title-weight: 400;
-   --cover-title-size: clamp(1rem, 1.6vw + 0.7rem, 1.2rem);
-   --cover-title-size-mobile: 1.02rem;
-   --cover-title-leading: 1.18;
-   --cover-title-tracking: -0.01em;
-   --cover-title-transform: none;
-   --cover-author-size: 11.5px;
-   --cover-author-style: normal;
-   --cover-genre-size: 10px;
-   --cover-genre-tracking: 0.09em;
-   --cover-genre-weight: 600;
-
-   ----- 3. Lora (calda, molto leggibile anche su mobile)
-   --font-cover-title: "Lora", Georgia, serif;
-   --font-cover-ui: "Lora", Georgia, serif;
-   --cover-title-weight: 600;
-   --cover-title-size: clamp(0.95rem, 1.5vw + 0.65rem, 1.15rem);
-   --cover-title-size-mobile: 1rem;
-   --cover-title-leading: 1.2;
-   --cover-title-tracking: 0;
-   --cover-title-transform: none;
-   --cover-author-size: 12.5px;
-   --cover-author-style: italic;
-   --cover-genre-size: 10px;
-   --cover-genre-tracking: 0.12em;
-   --cover-genre-weight: 600;
-
-   ----- 4. Josefin Sans (vintage geometrico, stile Penguin)
-   --font-cover-title: "Josefin Sans", "Gill Sans", sans-serif;
-   --font-cover-ui: "Josefin Sans", "Gill Sans", sans-serif;
-   --cover-title-weight: 700;
-   --cover-title-size: clamp(0.95rem, 1.4vw + 0.6rem, 1.1rem);
-   --cover-title-size-mobile: 0.98rem;
-   --cover-title-leading: 1.15;
-   --cover-title-tracking: 0.04em;
-   --cover-title-transform: uppercase;
-   --cover-author-size: 12px;
-   --cover-author-style: normal;
-   --cover-genre-size: 10px;
-   --cover-genre-tracking: 0.14em;
-   --cover-genre-weight: 600;
-
-   ----- 5. Bodoni Moda + Inter (editoriale, da rivista)
-   --font-cover-title: "Bodoni Moda", "Didot", serif;
-   --font-cover-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-   --cover-title-weight: 700;
-   --cover-title-size: clamp(1rem, 1.6vw + 0.7rem, 1.2rem);
-   --cover-title-size-mobile: 1.02rem;
-   --cover-title-leading: 1.12;
-   --cover-title-tracking: 0;
-   --cover-title-transform: none;
-   --cover-author-size: 11.5px;
-   --cover-author-style: normal;
-   --cover-genre-size: 10px;
-   --cover-genre-tracking: 0.09em;
-   --cover-genre-weight: 600;
+   TEMI FONT DELLE CARD  —  <html data-font="...">
+   (i font vanno caricati nel <link> di Google Fonts nell'<head>)
    ========================================================== */
+
+/* Cormorant Garamond: elegante, stile collana editoriale */
+:root[data-font="cormorant"] {
+  --font-cover-title: "Cormorant Garamond", Georgia, serif;
+  --font-cover-ui: "Cormorant Garamond", Georgia, serif;
+  --cover-title-weight: 700;
+  --cover-title-size: clamp(1.15rem, 1.8vw + 0.8rem, 1.4rem);
+  --cover-title-size-mobile: 1.18rem;
+  --cover-title-leading: 1.1;
+  --cover-author-size: 13.5px;
+  --cover-author-style: italic;
+  --cover-genre-size: 11px;
+  --cover-genre-tracking: 0.14em;
+}
+
+/* DM Serif Display + DM Sans: deciso, contrastato */
+:root[data-font="dmserif"] {
+  --font-cover-title: "DM Serif Display", Georgia, serif;
+  --font-cover-ui: "DM Sans", -apple-system, sans-serif;
+  --cover-title-weight: 400;
+  --cover-title-tracking: -0.01em;
+}
+
+/* Lora: calda, molto leggibile anche su mobile */
+:root[data-font="lora"] {
+  --font-cover-title: "Lora", Georgia, serif;
+  --font-cover-ui: "Lora", Georgia, serif;
+  --cover-title-weight: 600;
+  --cover-title-size: clamp(0.95rem, 1.5vw + 0.65rem, 1.15rem);
+  --cover-title-size-mobile: 1rem;
+  --cover-title-leading: 1.2;
+  --cover-author-size: 12.5px;
+  --cover-author-style: italic;
+  --cover-genre-tracking: 0.12em;
+}
+
+/* Josefin Sans: vintage geometrico, stile Penguin */
+:root[data-font="josefin"] {
+  --font-cover-title: "Josefin Sans", "Gill Sans", sans-serif;
+  --font-cover-ui: "Josefin Sans", "Gill Sans", sans-serif;
+  --cover-title-weight: 700;
+  --cover-title-size: clamp(0.95rem, 1.4vw + 0.6rem, 1.1rem);
+  --cover-title-size-mobile: 0.98rem;
+  --cover-title-leading: 1.15;
+  --cover-title-tracking: 0.04em;
+  --cover-title-transform: uppercase;
+  --cover-author-size: 12px;
+  --cover-genre-tracking: 0.14em;
+}
+
+/* Bodoni Moda + Inter: editoriale, da rivista */
+:root[data-font="bodoni"] {
+  --font-cover-title: "Bodoni Moda", "Didot", serif;
+  --cover-title-weight: 700;
+  --cover-title-leading: 1.12;
+}
+
+/* ---------- base ---------- */
 
 * { box-sizing: border-box; }
 
@@ -275,6 +359,13 @@ a, button, input, select { font-family: inherit; }
   text-align: left;
   box-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.15), 0 1px 2px rgba(32, 36, 31, 0.12);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* Intona il colore di ogni genere al tema scelto (solo browser recenti) */
+@supports (background: color-mix(in srgb, red 10%, blue)) {
+  .cover {
+    background: color-mix(in srgb, var(--cover-mix) var(--cover-mix-amount), var(--c, var(--accent)));
+  }
 }
 
 /* Below ~560px, tall vertical covers stop paying off — two columns of them
@@ -460,6 +551,9 @@ a, button, input, select { font-family: inherit; }
   border-radius: 20px;
   margin-bottom: 14px;
 }
+
+/* Nel tema scuro il colore del genere sarebbe illeggibile sulla scheda scura */
+:root[data-colori="notte"] .detail-genre { color: var(--ink); }
 
 .detail-title {
   margin: 0 0 6px;
