@@ -1,7 +1,15 @@
 [
   {
+    "titolo": "La peste",
+    "autore": "Albert Camus ",
+    "voto": 3,
+    "genere": "Narrativa straniera",
+    "recensione": "",
+    "data": "2026-11-28"
+  },  
+  {
     "titolo": "Una cosa divertente che non farò mai più",
-    "autore": " David Foster Wallace",
+    "autore": "David Foster Wallace",
     "voto": 1,
     "genere": "Narrativa straniera",
     "recensione": "Inutile",
