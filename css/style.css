@@ -28,6 +28,121 @@
   color-scheme: light;
 }
 
+/* ==========================================================
+   FONT DELLE CARD — BLOCCO DA MODIFICARE
+   Per provare un'altra proposta sostituisci SOLO le righe di
+   questo blocco con quelle di uno dei preset qui sotto.
+   (Attuale: Fraunces + Inter, quello di partenza.)
+   ========================================================== */
+
+:root {
+  /* font */
+  --font-cover-title: "Fraunces", "Iowan Old Style", serif;
+  --font-cover-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* titolo */
+  --cover-title-weight: 560;
+  --cover-title-size: clamp(1rem, 1.6vw + 0.7rem, 1.2rem);
+  --cover-title-size-mobile: 1.02rem;
+  --cover-title-leading: 1.18;
+  --cover-title-tracking: 0;
+  --cover-title-transform: none;
+
+  /* autore */
+  --cover-author-size: 11.5px;
+  --cover-author-style: normal;
+
+  /* genere (la scritta piccola in alto) */
+  --cover-genre-size: 10px;
+  --cover-genre-tracking: 0.09em;
+  --cover-genre-weight: 600;
+
+  /* scheda di dettaglio: di base resta com'era.
+     Per allinearla alle card metti var(--font-cover-title) e var(--font-cover-ui) */
+  --font-detail-title: var(--font-display);
+  --font-detail-author: var(--font-body);
+}
+
+/* ==========================================================
+   PRESET — copia le righe di uno e incollale nel blocco sopra.
+   Prima aggiungi il font all'<head> (link unico nel messaggio).
+
+   ----- 1. Cormorant Garamond (elegante, stile collana editoriale)
+   --font-cover-title: "Cormorant Garamond", Georgia, serif;
+   --font-cover-ui: "Cormorant Garamond", Georgia, serif;
+   --cover-title-weight: 700;
+   --cover-title-size: clamp(1.15rem, 1.8vw + 0.8rem, 1.4rem);
+   --cover-title-size-mobile: 1.18rem;
+   --cover-title-leading: 1.1;
+   --cover-title-tracking: 0;
+   --cover-title-transform: none;
+   --cover-author-size: 13.5px;
+   --cover-author-style: italic;
+   --cover-genre-size: 11px;
+   --cover-genre-tracking: 0.14em;
+   --cover-genre-weight: 600;
+
+   ----- 2. DM Serif Display + DM Sans (deciso, contrastato)
+   --font-cover-title: "DM Serif Display", Georgia, serif;
+   --font-cover-ui: "DM Sans", -apple-system, sans-serif;
+   --cover-title-weight: 400;
+   --cover-title-size: clamp(1rem, 1.6vw + 0.7rem, 1.2rem);
+   --cover-title-size-mobile: 1.02rem;
+   --cover-title-leading: 1.18;
+   --cover-title-tracking: -0.01em;
+   --cover-title-transform: none;
+   --cover-author-size: 11.5px;
+   --cover-author-style: normal;
+   --cover-genre-size: 10px;
+   --cover-genre-tracking: 0.09em;
+   --cover-genre-weight: 600;
+
+   ----- 3. Lora (calda, molto leggibile anche su mobile)
+   --font-cover-title: "Lora", Georgia, serif;
+   --font-cover-ui: "Lora", Georgia, serif;
+   --cover-title-weight: 600;
+   --cover-title-size: clamp(0.95rem, 1.5vw + 0.65rem, 1.15rem);
+   --cover-title-size-mobile: 1rem;
+   --cover-title-leading: 1.2;
+   --cover-title-tracking: 0;
+   --cover-title-transform: none;
+   --cover-author-size: 12.5px;
+   --cover-author-style: italic;
+   --cover-genre-size: 10px;
+   --cover-genre-tracking: 0.12em;
+   --cover-genre-weight: 600;
+
+   ----- 4. Josefin Sans (vintage geometrico, stile Penguin)
+   --font-cover-title: "Josefin Sans", "Gill Sans", sans-serif;
+   --font-cover-ui: "Josefin Sans", "Gill Sans", sans-serif;
+   --cover-title-weight: 700;
+   --cover-title-size: clamp(0.95rem, 1.4vw + 0.6rem, 1.1rem);
+   --cover-title-size-mobile: 0.98rem;
+   --cover-title-leading: 1.15;
+   --cover-title-tracking: 0.04em;
+   --cover-title-transform: uppercase;
+   --cover-author-size: 12px;
+   --cover-author-style: normal;
+   --cover-genre-size: 10px;
+   --cover-genre-tracking: 0.14em;
+   --cover-genre-weight: 600;
+
+   ----- 5. Bodoni Moda + Inter (editoriale, da rivista)
+   --font-cover-title: "Bodoni Moda", "Didot", serif;
+   --font-cover-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+   --cover-title-weight: 700;
+   --cover-title-size: clamp(1rem, 1.6vw + 0.7rem, 1.2rem);
+   --cover-title-size-mobile: 1.02rem;
+   --cover-title-leading: 1.12;
+   --cover-title-tracking: 0;
+   --cover-title-transform: none;
+   --cover-author-size: 11.5px;
+   --cover-author-style: normal;
+   --cover-genre-size: 10px;
+   --cover-genre-tracking: 0.09em;
+   --cover-genre-weight: 600;
+   ========================================================== */
+
 * { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -193,7 +308,7 @@ a, button, input, select { font-family: inherit; }
   .cover-title {
     grid-area: title;
     margin: 0 0 3px;
-    font-size: 1.02rem;
+    font-size: var(--cover-title-size-mobile);
     -webkit-line-clamp: 2;
   }
   .cover-author { grid-area: author; margin: 0; }
@@ -208,10 +323,10 @@ a, button, input, select { font-family: inherit; }
 }
 
 .cover-genre {
-  font-family: var(--font-ui);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.09em;
+  font-family: var(--font-cover-ui);
+  font-size: var(--cover-genre-size);
+  font-weight: var(--cover-genre-weight);
+  letter-spacing: var(--cover-genre-tracking);
   text-transform: uppercase;
   color: var(--cover-text);
   opacity: 0.75;
@@ -219,10 +334,12 @@ a, button, input, select { font-family: inherit; }
 }
 
 .cover-title {
-  font-family: var(--font-display);
-  font-weight: 560;
-  font-size: clamp(1rem, 1.6vw + 0.7rem, 1.2rem);
-  line-height: 1.18;
+  font-family: var(--font-cover-title);
+  font-weight: var(--cover-title-weight);
+  font-size: var(--cover-title-size);
+  line-height: var(--cover-title-leading);
+  letter-spacing: var(--cover-title-tracking);
+  text-transform: var(--cover-title-transform);
   color: var(--cover-text);
   margin: 10px 0 8px;
   display: -webkit-box;
@@ -232,8 +349,9 @@ a, button, input, select { font-family: inherit; }
 }
 
 .cover-author {
-  font-family: var(--font-ui);
-  font-size: 11.5px;
+  font-family: var(--font-cover-ui);
+  font-size: var(--cover-author-size);
+  font-style: var(--cover-author-style);
   color: var(--cover-text);
   opacity: 0.8;
   margin: 0 0 10px;
@@ -351,7 +469,7 @@ a, button, input, select { font-family: inherit; }
 
 .detail-title {
   margin: 0 0 6px;
-  font-family: var(--font-display);
+  font-family: var(--font-detail-title);
   font-weight: 560;
   font-size: clamp(1.7rem, 4vw, 2.2rem);
   line-height: 1.12;
@@ -360,7 +478,7 @@ a, button, input, select { font-family: inherit; }
 
 .detail-author {
   margin: 0 0 18px;
-  font-family: var(--font-body);
+  font-family: var(--font-detail-author);
   font-style: italic;
   color: var(--muted);
   font-size: 1.05rem;
