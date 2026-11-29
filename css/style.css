@@ -37,25 +37,19 @@
 
 :root {
   /* font */
-  --font-cover-title: "Fraunces", "Iowan Old Style", serif;
-  --font-cover-ui: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-
-  /* titolo */
-  --cover-title-weight: 560;
-  --cover-title-size: clamp(1rem, 1.6vw + 0.7rem, 1.2rem);
-  --cover-title-size-mobile: 1.02rem;
-  --cover-title-leading: 1.18;
-  --cover-title-tracking: 0;
-  --cover-title-transform: none;
-
-  /* autore */
-  --cover-author-size: 11.5px;
-  --cover-author-style: normal;
-
-  /* genere (la scritta piccola in alto) */
-  --cover-genre-size: 10px;
-  --cover-genre-tracking: 0.09em;
-  --cover-genre-weight: 600;
+   --font-cover-title: "Cormorant Garamond", Georgia, serif;
+   --font-cover-ui: "Cormorant Garamond", Georgia, serif;
+   --cover-title-weight: 700;
+   --cover-title-size: clamp(1.15rem, 1.8vw + 0.8rem, 1.4rem);
+   --cover-title-size-mobile: 1.18rem;
+   --cover-title-leading: 1.1;
+   --cover-title-tracking: 0;
+   --cover-title-transform: none;
+   --cover-author-size: 13.5px;
+   --cover-author-style: italic;
+   --cover-genre-size: 11px;
+   --cover-genre-tracking: 0.14em;
+   --cover-genre-weight: 600;
 
   /* scheda di dettaglio: di base resta com'era.
      Per allinearla alle card metti var(--font-cover-title) e var(--font-cover-ui) */
