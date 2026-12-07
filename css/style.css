@@ -2,21 +2,25 @@
    La mia libreria — token system
 
    COME SI CAMBIA ASPETTO (nessun copia-incolla di blocchi):
-   nel file index.html modifica il tag <html> cosi':
+   nel file index.html modifica il tag <html>. Esempio:
+
+     <html lang="it" data-tema="brutalista">
+
+   data-tema  →  brutalista | quotidiano | terminale | deco | scrapbook
+                 (cambiano colori, font, forme e layout di tutto il sito)
+
+   Versione "leggera", se preferisci cambiare solo colori e/o font:
 
      <html lang="it" data-colori="notte" data-font="lora">
 
-   data-colori  →  classico | notte | mare | bordeaux | inchiostro | lavanda
-   data-font    →  fraunces | cormorant | dmserif | lora | josefin | bodoni
+   data-colori →  classico | notte | mare | bordeaux | inchiostro | lavanda
+   data-font   →  fraunces | cormorant | dmserif | lora | josefin | bodoni
 
-   "classico" e "fraunces" sono l'aspetto originale. Se togli gli
-   attributi, o scrivi un valore che non esiste, resta l'originale.
-
-   Layout: copertine tipografiche in stile Penguin/Adelphi — un blocco
-   di colore per genere, titolo orizzontale leggibile, niente testo ruotato.
+   Se c'e' data-tema, ha la precedenza su data-colori e data-font.
+   Senza attributi (o con un valore che non esiste) resta l'originale.
    ========================================================== */
 
-/* ---------- valori di base (= tema "classico" + font "fraunces") ---------- */
+/* ---------- valori di base (= aspetto originale) ---------- */
 
 :root {
   /* colori del sito */
@@ -30,11 +34,20 @@
   --accent-soft: rgba(47, 74, 61, 0.1);
   --gold: #a8823c;
   --cover-text: #f5f1e4;
+  --scrim: rgba(32, 36, 31, 0.55);
 
   /* le copertine mantengono il colore del loro genere; qui si puo'
      "mescolare" un colore sopra per intonarle al tema (0% = nessun cambio) */
   --cover-mix: #000000;
   --cover-mix-amount: 0%;
+
+  /* forme */
+  --radius-cover: 4px;
+  --radius-ui: 3px;
+  --radius-card: 6px;
+  --radius-pill: 20px;
+  --cover-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.15), 0 1px 2px rgba(32, 36, 31, 0.12);
+  --cover-shadow-hover: inset 3px 0 0 rgba(0, 0, 0, 0.15), 0 14px 22px rgba(32, 36, 31, 0.24);
 
   /* font del sito */
   --font-display: "Fraunces", "Iowan Old Style", serif;
@@ -68,102 +81,84 @@
 }
 
 /* ==========================================================
-   TEMI COLORE  —  <html data-colori="...">
+   VERSIONE LEGGERA — COLORI  (<html data-colori="...">)
    ========================================================== */
 
-/* Notte in biblioteca: sfondo scuro caldo, testo avorio */
 :root[data-colori="notte"] {
   --paper: #15181a;
   --paper-raised: #1e2326;
   --ink: #ece8dc;
   --muted: #9b9686;
   --line: rgba(236, 232, 220, 0.14);
-
   --accent: #9dc2ae;
   --accent-soft: rgba(157, 194, 174, 0.14);
   --gold: #d4af63;
   --cover-text: #f5f1e4;
-
   --cover-mix: #000000;
   --cover-mix-amount: 14%;
-
   color-scheme: dark;
 }
 
-/* Mare e sale: grigio-azzurro freddo, blu petrolio, accenti rame */
 :root[data-colori="mare"] {
   --paper: #f2f6f8;
   --paper-raised: #ffffff;
   --ink: #14212b;
   --muted: #5d6e7a;
   --line: rgba(20, 33, 43, 0.12);
-
   --accent: #1f4e6b;
   --accent-soft: rgba(31, 78, 107, 0.1);
   --gold: #b5651d;
   --cover-text: #f3f7f9;
-
   --cover-mix: #1f4e6b;
   --cover-mix-amount: 28%;
 }
 
-/* Bordeaux: carta calda, vino e oro antico */
 :root[data-colori="bordeaux"] {
   --paper: #f8f3ee;
   --paper-raised: #ffffff;
   --ink: #2b1f1f;
   --muted: #7a6a64;
   --line: rgba(43, 31, 31, 0.12);
-
   --accent: #7a2e3a;
   --accent-soft: rgba(122, 46, 58, 0.1);
   --gold: #a67c2e;
   --cover-text: #f7efe6;
-
   --cover-mix: #5a1f2b;
   --cover-mix-amount: 22%;
 }
 
-/* Inchiostro: quasi monocromo, copertine in grigi profondi */
 :root[data-colori="inchiostro"] {
   --paper: #f3f3f1;
   --paper-raised: #ffffff;
   --ink: #111111;
   --muted: #6a6a66;
   --line: rgba(17, 17, 17, 0.14);
-
   --accent: #222222;
   --accent-soft: rgba(17, 17, 17, 0.07);
   --gold: #5f5f5b;
   --cover-text: #f4f4f1;
-
   --cover-mix: #2b2b2b;
   --cover-mix-amount: 62%;
 }
 
-/* Lavanda: fondo lilla chiarissimo, viola profondo */
 :root[data-colori="lavanda"] {
   --paper: #f6f4fa;
   --paper-raised: #ffffff;
   --ink: #221e33;
   --muted: #6c6784;
   --line: rgba(34, 30, 51, 0.12);
-
   --accent: #4b3f8f;
   --accent-soft: rgba(75, 63, 143, 0.1);
   --gold: #9a6b1e;
   --cover-text: #f7f5fc;
-
   --cover-mix: #4b3f8f;
   --cover-mix-amount: 26%;
 }
 
 /* ==========================================================
-   TEMI FONT DELLE CARD  —  <html data-font="...">
-   (i font vanno caricati nel <link> di Google Fonts nell'<head>)
+   VERSIONE LEGGERA — FONT DELLE CARD  (<html data-font="...">)
    ========================================================== */
 
-/* Cormorant Garamond: elegante, stile collana editoriale */
 :root[data-font="cormorant"] {
   --font-cover-title: "Cormorant Garamond", Georgia, serif;
   --font-cover-ui: "Cormorant Garamond", Georgia, serif;
@@ -177,7 +172,6 @@
   --cover-genre-tracking: 0.14em;
 }
 
-/* DM Serif Display + DM Sans: deciso, contrastato */
 :root[data-font="dmserif"] {
   --font-cover-title: "DM Serif Display", Georgia, serif;
   --font-cover-ui: "DM Sans", -apple-system, sans-serif;
@@ -185,7 +179,6 @@
   --cover-title-tracking: -0.01em;
 }
 
-/* Lora: calda, molto leggibile anche su mobile */
 :root[data-font="lora"] {
   --font-cover-title: "Lora", Georgia, serif;
   --font-cover-ui: "Lora", Georgia, serif;
@@ -198,7 +191,6 @@
   --cover-genre-tracking: 0.12em;
 }
 
-/* Josefin Sans: vintage geometrico, stile Penguin */
 :root[data-font="josefin"] {
   --font-cover-title: "Josefin Sans", "Gill Sans", sans-serif;
   --font-cover-ui: "Josefin Sans", "Gill Sans", sans-serif;
@@ -212,14 +204,731 @@
   --cover-genre-tracking: 0.14em;
 }
 
-/* Bodoni Moda + Inter: editoriale, da rivista */
 :root[data-font="bodoni"] {
   --font-cover-title: "Bodoni Moda", "Didot", serif;
   --cover-title-weight: 700;
   --cover-title-leading: 1.12;
 }
 
-/* ---------- base ---------- */
+/* ==========================================================
+   TEMI COMPLETI  (<html data-tema="...">)
+   Ogni tema cambia colori, font, forme e layout. Le regole
+   strutturali di ciascun tema stanno subito dopo le sue variabili.
+   ========================================================== */
+
+/* ---------------------------------------------------------
+   TEMA brutalista — burro, bordi neri spessi, ombre piene
+   --------------------------------------------------------- */
+
+:root[data-tema="brutalista"] {
+  --paper: #fff3c4;
+  --paper-raised: #ffffff;
+  --ink: #111111;
+  --muted: #4a4636;
+  --line: #111111;
+  --accent: #1d3fff;
+  --accent-soft: rgba(29, 63, 255, 0.12);
+  --gold: #ff4d1c;
+  --cover-text: #111111;
+  --scrim: rgba(17, 17, 17, 0.6);
+
+  --cover-mix: #ffffff;
+  --cover-mix-amount: 58%;
+
+  --radius-cover: 0;
+  --radius-ui: 0;
+  --radius-card: 0;
+  --radius-pill: 0;
+  --cover-shadow: 6px 6px 0 #111111;
+  --cover-shadow-hover: 10px 10px 0 #111111;
+
+  --font-display: "Archivo Black", "Arial Black", sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-ui: "Space Grotesk", system-ui, sans-serif;
+  --font-cover-title: "Archivo Black", "Arial Black", sans-serif;
+  --font-cover-ui: "Space Mono", ui-monospace, monospace;
+
+  --cover-title-weight: 400;
+  --cover-title-size: clamp(0.95rem, 1.2vw + 0.65rem, 1.12rem);
+  --cover-title-size-mobile: 1rem;
+  --cover-title-leading: 1.08;
+  --cover-title-tracking: -0.01em;
+  --cover-title-transform: uppercase;
+  --cover-author-size: 12px;
+  --cover-genre-size: 10.5px;
+  --cover-genre-tracking: 0.06em;
+  --cover-genre-weight: 700;
+}
+
+:root[data-tema="brutalista"] .site-header { border-bottom: 4px solid var(--ink); }
+
+:root[data-tema="brutalista"] .eyebrow {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 5px 10px;
+  letter-spacing: 0.12em;
+}
+
+:root[data-tema="brutalista"] .site-title {
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+}
+
+:root[data-tema="brutalista"] .site-sub {
+  font-family: var(--font-cover-ui);
+  font-style: normal;
+  color: var(--ink);
+}
+
+:root[data-tema="brutalista"] #search,
+:root[data-tema="brutalista"] #genre-filter {
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 500;
+}
+
+:root[data-tema="brutalista"] #search:focus,
+:root[data-tema="brutalista"] #genre-filter:focus {
+  outline: none;
+  box-shadow: 6px 6px 0 var(--accent);
+}
+
+:root[data-tema="brutalista"] .controls { margin-bottom: 28px; }
+
+/* il filtro rende piu' vivaci i colori dei generi; testo, bordi e ombre sono
+   neri e non ne risentono */
+:root[data-tema="brutalista"] .cover {
+  border: 3px solid var(--ink);
+  filter: saturate(2.4);
+}
+
+:root[data-tema="brutalista"] .cover-title {
+  -webkit-line-clamp: 4;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  max-width: 100%;
+}
+:root[data-tema="brutalista"] .cover-genre { opacity: 1; }
+:root[data-tema="brutalista"] .cover-author { opacity: 1; font-weight: 700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-tema="brutalista"] .cover:hover,
+  :root[data-tema="brutalista"] .cover:focus-visible {
+    transform: translate(-3px, -3px);
+  }
+}
+
+@media (max-width: 560px) {
+  :root[data-tema="brutalista"] {
+    --cover-shadow: 4px 4px 0 #111111;
+    --cover-shadow-hover: 6px 6px 0 #111111;
+  }
+  :root[data-tema="brutalista"] .grid { gap: 18px; }
+}
+
+:root[data-tema="brutalista"] .card {
+  border: 3px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+:root[data-tema="brutalista"] .close-btn {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 14px;
+  font-family: var(--font-cover-ui);
+}
+:root[data-tema="brutalista"] .close-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+:root[data-tema="brutalista"] .detail-genre {
+  color: var(--ink);
+  background: #ffd23f;
+  border: 2px solid var(--ink);
+  font-family: var(--font-cover-ui);
+}
+
+:root[data-tema="brutalista"] .detail-title {
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+:root[data-tema="brutalista"] .detail-author { font-style: normal; font-weight: 500; }
+
+:root[data-tema="brutalista"] .detail-review {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  border-left: 4px solid var(--ink);
+}
+
+:root[data-tema="brutalista"] .detail-meta { border-top: 3px solid var(--ink); }
+
+:root[data-tema="brutalista"] .site-footer {
+  border-top: 4px solid var(--ink);
+  font-family: var(--font-cover-ui);
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------
+   TEMA quotidiano — prima pagina di giornale, libreria a indice
+   --------------------------------------------------------- */
+
+:root[data-tema="quotidiano"] {
+  --paper: #efe9da;
+  --paper-raised: #f8f4e9;
+  --ink: #141414;
+  --muted: #5b5648;
+  --line: rgba(20, 20, 20, 0.28);
+  --accent: #9b1c1c;
+  --accent-soft: rgba(155, 28, 28, 0.08);
+  --gold: #9b1c1c;
+  --cover-text: #141414;
+
+  --radius-cover: 0;
+  --radius-ui: 0;
+  --radius-card: 0;
+  --radius-pill: 0;
+
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-ui: "Libre Franklin", Helvetica, Arial, sans-serif;
+  --font-cover-title: "Playfair Display", Georgia, serif;
+  --font-cover-ui: "Libre Franklin", Helvetica, Arial, sans-serif;
+
+  --cover-title-weight: 700;
+  --cover-title-size: clamp(1.2rem, 1.4vw + 0.9rem, 1.55rem);
+  --cover-title-size-mobile: 1.15rem;
+  --cover-title-leading: 1.12;
+  --cover-title-tracking: -0.005em;
+  --cover-author-size: 13.5px;
+  --cover-author-style: italic;
+  --cover-genre-size: 10.5px;
+  --cover-genre-tracking: 0.16em;
+  --cover-genre-weight: 700;
+}
+
+:root[data-tema="quotidiano"] .site-header {
+  text-align: center;
+  border-bottom: 4px double var(--ink);
+}
+
+:root[data-tema="quotidiano"] .eyebrow { color: var(--accent); letter-spacing: 0.24em; }
+
+:root[data-tema="quotidiano"] .site-title {
+  font-weight: 900;
+  font-size: clamp(2.8rem, 8vw, 5.2rem);
+  letter-spacing: -0.02em;
+}
+
+:root[data-tema="quotidiano"] .site-sub { margin: 0 auto; }
+
+:root[data-tema="quotidiano"] #search,
+:root[data-tema="quotidiano"] #genre-filter {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  padding-left: 2px;
+}
+
+:root[data-tema="quotidiano"] .grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 56px;
+  border-top: 4px double var(--ink);
+  margin-top: 18px;
+}
+
+@media (max-width: 760px) {
+  :root[data-tema="quotidiano"] .grid { grid-template-columns: 1fr; }
+}
+
+:root[data-tema="quotidiano"] .cover {
+  aspect-ratio: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "genre  rating"
+    "title  rating"
+    "author rating";
+  align-items: center;
+  align-content: center;
+  column-gap: 16px;
+  padding: 22px 4px 22px 18px;
+  background: transparent;
+  box-shadow: none;
+  border-left: 6px solid var(--c, var(--ink));
+  border-bottom: 1px solid var(--line);
+  transform: none;
+}
+
+:root[data-tema="quotidiano"] .cover-genre {
+  grid-area: genre;
+  margin: 0 0 4px;
+  color: var(--accent);
+  opacity: 1;
+}
+
+:root[data-tema="quotidiano"] .cover-title {
+  grid-area: title;
+  margin: 0 0 5px;
+  -webkit-line-clamp: 3;
+}
+
+:root[data-tema="quotidiano"] .cover-author {
+  grid-area: author;
+  margin: 0;
+  color: var(--muted);
+  opacity: 1;
+}
+
+:root[data-tema="quotidiano"] .cover-rating { grid-area: rating; margin-top: 0; align-self: center; }
+
+:root[data-tema="quotidiano"] .cover:hover,
+:root[data-tema="quotidiano"] .cover:focus-visible {
+  background: rgba(20, 20, 20, 0.045);
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-tema="quotidiano"] .cover:hover .cover-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+:root[data-tema="quotidiano"] .card { border-top: 6px solid var(--accent); }
+
+:root[data-tema="quotidiano"] .detail-genre {
+  background: transparent;
+  color: var(--accent);
+  padding: 0;
+  letter-spacing: 0.16em;
+}
+
+:root[data-tema="quotidiano"] .detail-title { font-weight: 900; }
+
+:root[data-tema="quotidiano"] .detail-review {
+  border-left: none;
+  padding-left: 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+:root[data-tema="quotidiano"] .detail-review::first-letter {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.4em;
+  float: left;
+  line-height: 0.85;
+  padding: 0.06em 0.1em 0 0;
+  color: var(--accent);
+}
+
+:root[data-tema="quotidiano"] .site-footer { border-top: 4px double var(--ink); text-align: center; }
+
+/* ---------------------------------------------------------
+   TEMA terminale — monospazio, nero e verde fosforo
+   --------------------------------------------------------- */
+
+:root[data-tema="terminale"] {
+  --paper: #0a0f0b;
+  --paper-raised: #0f1711;
+  --ink: #c8f7cf;
+  --muted: #6fa77b;
+  --line: rgba(77, 255, 136, 0.28);
+  --accent: #4dff88;
+  --accent-soft: rgba(77, 255, 136, 0.1);
+  --gold: #ffcf4d;
+  --cover-text: #c8f7cf;
+  --scrim: rgba(0, 0, 0, 0.72);
+
+  --cover-mix: #0a0f0b;
+  --cover-mix-amount: 62%;
+
+  --radius-cover: 2px;
+  --radius-ui: 0;
+  --radius-card: 2px;
+  --radius-pill: 0;
+  --cover-shadow: none;
+  --cover-shadow-hover: 0 0 0 1px #4dff88, 0 0 18px rgba(77, 255, 136, 0.35);
+
+  --font-display: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-body: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-ui: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-cover-title: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-cover-ui: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --cover-title-weight: 700;
+  --cover-title-size: clamp(0.9rem, 1.1vw + 0.6rem, 1rem);
+  --cover-title-size-mobile: 0.92rem;
+  --cover-title-leading: 1.3;
+  --cover-title-tracking: -0.01em;
+  --cover-author-size: 11px;
+  --cover-genre-size: 10px;
+  --cover-genre-tracking: 0.04em;
+  --cover-genre-weight: 500;
+
+  color-scheme: dark;
+}
+
+:root[data-tema="terminale"] .eyebrow { color: var(--accent); letter-spacing: 0.06em; text-transform: none; }
+:root[data-tema="terminale"] .eyebrow::before { content: "$ "; color: var(--muted); }
+
+:root[data-tema="terminale"] .site-title {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-tema="terminale"] .site-title::after {
+    content: "_";
+    margin-left: 4px;
+    animation: terminale-blink 1.1s steps(1) infinite;
+  }
+  @keyframes terminale-blink { 50% { opacity: 0; } }
+}
+
+:root[data-tema="terminale"] .site-sub { font-style: normal; font-size: 0.9rem; }
+:root[data-tema="terminale"] .site-sub::before { content: "// "; color: var(--accent); }
+
+:root[data-tema="terminale"] #search,
+:root[data-tema="terminale"] #genre-filter {
+  background-color: #050805;
+  color: var(--accent);
+  caret-color: var(--accent);
+}
+
+:root[data-tema="terminale"] #search:focus,
+:root[data-tema="terminale"] #genre-filter:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+:root[data-tema="terminale"] .cover { border: 1px solid var(--line); }
+:root[data-tema="terminale"] .cover-genre::before { content: "# "; color: var(--accent); }
+:root[data-tema="terminale"] .cover-title::before { content: "> "; color: var(--accent); }
+:root[data-tema="terminale"] .cover-author { color: var(--muted); opacity: 1; }
+
+:root[data-tema="terminale"] .cover:hover,
+:root[data-tema="terminale"] .cover:focus-visible {
+  transform: none;
+  border-color: var(--accent);
+}
+
+:root[data-tema="terminale"] .card {
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 40px rgba(77, 255, 136, 0.18);
+}
+
+:root[data-tema="terminale"] .detail-genre {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+:root[data-tema="terminale"] .detail-title { font-weight: 700; letter-spacing: -0.02em; }
+:root[data-tema="terminale"] .detail-author { font-style: normal; }
+:root[data-tema="terminale"] .detail-review { font-size: 0.95rem; line-height: 1.75; }
+
+/* ---------------------------------------------------------
+   TEMA deco — nero e oro, cornici, titoli centrati
+   --------------------------------------------------------- */
+
+:root[data-tema="deco"] {
+  --paper: #0d0c0a;
+  --paper-raised: #15130f;
+  --ink: #efe4c8;
+  --muted: #a09578;
+  --line: rgba(201, 162, 75, 0.35);
+  --accent: #c9a24b;
+  --accent-soft: rgba(201, 162, 75, 0.12);
+  --gold: #d9b45a;
+  --cover-text: #f3e7c6;
+  --scrim: rgba(0, 0, 0, 0.72);
+
+  --cover-mix: #0d0c0a;
+  --cover-mix-amount: 52%;
+
+  --radius-cover: 0;
+  --radius-ui: 0;
+  --radius-card: 0;
+  --radius-pill: 0;
+  --cover-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  --cover-shadow-hover: 0 12px 28px rgba(201, 162, 75, 0.22);
+
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-ui: "Josefin Sans", "Gill Sans", sans-serif;
+  --font-cover-title: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-cover-ui: "Cormorant Garamond", Georgia, serif;
+
+  --cover-title-weight: 600;
+  --cover-title-size: clamp(0.88rem, 1.1vw + 0.6rem, 1.02rem);
+  --cover-title-size-mobile: 0.92rem;
+  --cover-title-leading: 1.3;
+  --cover-title-tracking: 0.07em;
+  --cover-title-transform: uppercase;
+  --cover-author-size: 15px;
+  --cover-author-style: italic;
+  --cover-genre-size: 10px;
+  --cover-genre-tracking: 0.24em;
+  --cover-genre-weight: 600;
+
+  color-scheme: dark;
+}
+
+:root[data-tema="deco"] .site-header {
+  text-align: center;
+  border-bottom: 3px double var(--gold);
+}
+
+:root[data-tema="deco"] .eyebrow { letter-spacing: 0.3em; }
+
+:root[data-tema="deco"] .site-title {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+  color: var(--gold);
+}
+
+:root[data-tema="deco"] .site-sub { margin: 0 auto; font-size: 1.3rem; }
+
+:root[data-tema="deco"] #search,
+:root[data-tema="deco"] #genre-filter {
+  background-color: transparent;
+  border-color: var(--line);
+}
+
+:root[data-tema="deco"] #search:focus,
+:root[data-tema="deco"] #genre-filter:focus { outline: none; border-color: var(--gold); }
+
+:root[data-tema="deco"] .cover {
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(201, 162, 75, 0.5);
+  outline-offset: -8px;
+  align-items: center;
+  text-align: center;
+  padding: 26px 20px 22px;
+}
+
+:root[data-tema="deco"] .cover-genre { color: var(--gold); opacity: 1; }
+:root[data-tema="deco"] .cover-genre::after {
+  content: "\25C6";
+  display: block;
+  margin-top: 9px;
+  font-size: 7px;
+  letter-spacing: 0;
+}
+
+:root[data-tema="deco"] .cover-author { opacity: 0.9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-tema="deco"] .cover:hover,
+  :root[data-tema="deco"] .cover:focus-visible { transform: translateY(-4px); }
+}
+
+@media (max-width: 560px) {
+  :root[data-tema="deco"] .cover { text-align: left; padding: 16px 20px; outline-offset: -6px; }
+  :root[data-tema="deco"] .cover-genre::after { display: none; }
+}
+
+:root[data-tema="deco"] .card {
+  border: 1px solid var(--gold);
+  outline: 1px solid rgba(201, 162, 75, 0.4);
+  outline-offset: -10px;
+}
+
+:root[data-tema="deco"] .detail-genre {
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold);
+  letter-spacing: 0.22em;
+}
+
+:root[data-tema="deco"] .detail-title {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.4rem, 3.4vw, 1.8rem);
+}
+
+:root[data-tema="deco"] .detail-author { font-size: 1.3rem; }
+:root[data-tema="deco"] .detail-review { font-size: 1.3rem; line-height: 1.55; border-left: 1px solid var(--gold); }
+:root[data-tema="deco"] .close-btn { letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; }
+
+/* ---------------------------------------------------------
+   TEMA scrapbook — carta kraft, biglietti inclinati con nastro
+   --------------------------------------------------------- */
+
+:root[data-tema="scrapbook"] {
+  --paper: #d9c4a0;
+  --paper-raised: #fbf6ea;
+  --ink: #2b2118;
+  --muted: #6d5a43;
+  --line: rgba(43, 33, 24, 0.25);
+  --accent: #b23a2b;
+  --accent-soft: rgba(178, 58, 43, 0.12);
+  --gold: #c0562a;
+  --cover-text: #2b2118;
+  --scrim: rgba(43, 33, 24, 0.55);
+
+  --cover-mix: #fbf6ea;
+  --cover-mix-amount: 58%;
+
+  --radius-cover: 2px;
+  --radius-ui: 2px;
+  --radius-card: 2px;
+  --radius-pill: 3px;
+  --cover-shadow: 0 2px 0 rgba(0, 0, 0, 0.08), 0 12px 18px -10px rgba(60, 40, 10, 0.5);
+  --cover-shadow-hover: 0 2px 0 rgba(0, 0, 0, 0.08), 0 20px 26px -10px rgba(60, 40, 10, 0.55);
+
+  --font-display: "Special Elite", "Courier New", monospace;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-ui: "Caveat", "Segoe Print", cursive;
+  --font-cover-title: "Special Elite", "Courier New", monospace;
+  --font-cover-ui: "Caveat", "Segoe Print", cursive;
+
+  --cover-title-weight: 400;
+  --cover-title-size: clamp(0.95rem, 1.3vw + 0.65rem, 1.1rem);
+  --cover-title-size-mobile: 1rem;
+  --cover-title-leading: 1.25;
+  --cover-title-transform: none;
+  --cover-author-size: 17px;
+  --cover-genre-size: 15px;
+  --cover-genre-tracking: 0.02em;
+  --cover-genre-weight: 700;
+
+  --font-detail-title: var(--font-display);
+}
+
+:root[data-tema="scrapbook"] body {
+  background-image: radial-gradient(rgba(90, 60, 20, 0.09) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+:root[data-tema="scrapbook"] .site-header { border-bottom: 2px dashed rgba(43, 33, 24, 0.35); }
+
+:root[data-tema="scrapbook"] .eyebrow {
+  display: inline-block;
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--accent);
+  transform: rotate(-2deg);
+}
+
+:root[data-tema="scrapbook"] .site-title {
+  font-weight: 400;
+  transform: rotate(-1deg);
+  transform-origin: left center;
+}
+
+:root[data-tema="scrapbook"] .site-sub { font-family: var(--font-ui); font-style: normal; font-size: 1.5rem; }
+
+:root[data-tema="scrapbook"] #search,
+:root[data-tema="scrapbook"] #genre-filter {
+  font-size: 1.2rem;
+  border: 1.5px solid rgba(43, 33, 24, 0.45);
+}
+
+:root[data-tema="scrapbook"] .count { font-size: 1.15rem; }
+
+:root[data-tema="scrapbook"] .grid { padding-top: 14px; }
+
+:root[data-tema="scrapbook"] .cover {
+  transform: rotate(var(--tilt, 0deg));
+  border: 1px solid rgba(43, 33, 24, 0.12);
+}
+
+:root[data-tema="scrapbook"] .cover:nth-child(4n+1) { --tilt: -1.3deg; }
+:root[data-tema="scrapbook"] .cover:nth-child(4n+2) { --tilt: 0.9deg; }
+:root[data-tema="scrapbook"] .cover:nth-child(4n+3) { --tilt: -0.5deg; }
+:root[data-tema="scrapbook"] .cover:nth-child(4n)   { --tilt: 1.4deg; }
+
+:root[data-tema="scrapbook"] .cover::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  margin-left: -32px;
+  background: rgba(255, 236, 170, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transform: rotate(-3deg);
+}
+
+:root[data-tema="scrapbook"] .cover-genre {
+  display: inline-block;
+  text-transform: none;
+  color: var(--accent);
+  opacity: 1;
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+  padding: 0 8px;
+  transform: rotate(-3deg);
+}
+
+:root[data-tema="scrapbook"] .cover-author { opacity: 0.9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-tema="scrapbook"] .cover:hover,
+  :root[data-tema="scrapbook"] .cover:focus-visible {
+    transform: rotate(0deg) translateY(-6px) scale(1.03);
+  }
+}
+
+@media (max-width: 560px) {
+  :root[data-tema="scrapbook"] .cover { transform: none; margin-top: 4px; }
+  :root[data-tema="scrapbook"] .cover::before { top: -7px; left: 28px; width: 46px; height: 15px; margin-left: 0; }
+  :root[data-tema="scrapbook"] .cover-genre { justify-self: start; }
+}
+
+:root[data-tema="scrapbook"] .card { border: 1px solid var(--line); }
+
+:root[data-tema="scrapbook"] .detail-genre {
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid var(--accent);
+  transform: rotate(-2deg);
+}
+
+:root[data-tema="scrapbook"] .detail-title {
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.6vw, 2rem);
+}
+
+:root[data-tema="scrapbook"] .detail-author { font-family: var(--font-ui); font-style: normal; font-size: 1.5rem; }
+
+:root[data-tema="scrapbook"] .detail-review {
+  font-size: 1.08rem;
+  line-height: 32px;
+  border-left: 2px solid rgba(178, 58, 43, 0.5);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(70, 100, 160, 0.2) 31px, rgba(70, 100, 160, 0.2) 32px);
+}
+
+/* ==========================================================
+   BASE (comune a tutti i temi)
+   ========================================================== */
 
 * { box-sizing: border-box; }
 
@@ -314,7 +1023,7 @@ a, button, input, select { font-family: inherit; }
   width: 100%;
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: var(--radius-ui);
   background: var(--paper-raised);
   color: var(--ink);
   font-size: 0.95rem;
@@ -350,15 +1059,15 @@ a, button, input, select { font-family: inherit; }
   aspect-ratio: 5 / 7.4;
   background: var(--c, var(--accent));
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-cover);
   padding: 18px 16px 16px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  box-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.15), 0 1px 2px rgba(32, 36, 31, 0.12);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: var(--cover-shadow);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
 /* Intona il colore di ogni genere al tema scelto (solo browser recenti) */
@@ -403,7 +1112,7 @@ a, button, input, select { font-family: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   .cover:hover, .cover:focus-visible {
     transform: translateY(-5px);
-    box-shadow: inset 3px 0 0 rgba(0, 0, 0, 0.15), 0 14px 22px rgba(32, 36, 31, 0.24);
+    box-shadow: var(--cover-shadow-hover);
   }
 }
 
@@ -503,7 +1212,7 @@ a, button, input, select { font-family: inherit; }
 .scrim {
   position: absolute;
   inset: 0;
-  background: rgba(32, 36, 31, 0.55);
+  background: var(--scrim);
 }
 
 .card {
@@ -513,7 +1222,7 @@ a, button, input, select { font-family: inherit; }
   max-height: min(88vh, 720px);
   overflow-y: auto;
   background: var(--paper-raised);
-  border-radius: 6px;
+  border-radius: var(--radius-card);
   padding: 40px 40px 44px;
   box-shadow: 0 24px 60px rgba(32, 36, 31, 0.35);
 }
@@ -548,11 +1257,11 @@ a, button, input, select { font-family: inherit; }
   color: var(--c, var(--gold));
   background: var(--t, var(--accent-soft));
   padding: 4px 11px;
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   margin-bottom: 14px;
 }
 
-/* Nel tema scuro il colore del genere sarebbe illeggibile sulla scheda scura */
+/* Nei temi scuri il colore del genere sarebbe illeggibile sulla scheda scura */
 :root[data-colori="notte"] .detail-genre { color: var(--ink); }
 
 .detail-title {
